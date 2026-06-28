@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Exchange Skills, Grow Together</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background Orbs -->
+    <div class="bg-orbs">
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-custom" href="index.html">
+                <i class="fas fa-exchange-alt"></i> SkillSwap
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link nav-link-custom active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="browse-skills.html">Browse Skills</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#partners">Find Partners</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="chat.html">Chat</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="profile.html">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="login.html">Login / Sign Up</a></li>
+                    <li class="nav-item ms-2">
+                        <button id="modeToggle" class="btn btn-glass rounded-circle" style="width:42px;height:42px;padding:0;">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-5 py-md-7 text-center text-md-start position-relative" style="z-index:1;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold mb-3" style="background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Exchange Skills,<br>Grow Together
+                    </h1>
+                    <p class="lead text-secondary mb-4">
+                        Join a community where knowledge meets opportunity. Teach what you know, learn what you don't – all through meaningful skill swaps.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap justify-content-center justify-content-md-start">
+                        <a href="browse-skills.html" class="btn btn-gradient btn-lg">Start Swapping</a>
+                        <a href="browse-skills.html" class="btn btn-glass btn-lg">Explore Skills</a>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-4 mt-md-0">
+                    <img src="https://placehold.co/600x400/8b5cf6/white?text=Skill+Exchange+Illustration" 
+                         alt="SkillSwap Illustration" class="img-fluid rounded-4 glass-card">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Skills Section -->
+    <section class="py-5 reveal" id="skills">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Featured Skills</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 text-center h-100">
+                        <i class="fas fa-code fa-2x mb-3" style="color: #8b5cf6;"></i>
+                        <h5>Web Development</h5>
+                        <p class="text-muted small">HTML, CSS, JavaScript, React</p>
+                        <span class="badge bg-purple">Intermediate</span>
+                        <a href="#" class="btn btn-glass btn-sm mt-3 d-block">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 text-center h-100">
+                        <i class="fas fa-palette fa-2x mb-3" style="color: #ec4899;"></i>
+                        <h5>Graphic Design</h5>
+                        <p class="text-muted small">Photoshop, Illustrator, Figma</p>
+                        <span class="badge bg-danger">Advanced</span>
+                        <a href="#" class="btn btn-glass btn-sm mt-3 d-block">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 text-center h-100">
+                        <i class="fas fa-mobile-alt fa-2x mb-3" style="color: #06b6d4;"></i>
+                        <h5>UI/UX Design</h5>
+                        <p class="text-muted small">Wireframing, Prototyping</p>
+                        <span class="badge bg-info">Beginner</span>
+                        <a href="#" class="btn btn-glass btn-sm mt-3 d-block">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 text-center h-100">
+                        <i class="fas fa-chart-line fa-2x mb-3" style="color: #f59e0b;"></i>
+                        <h5>Digital Marketing</h5>
+                        <p class="text-muted small">SEO, Google Ads, Analytics</p>
+                        <span class="badge bg-purple">Intermediate</span>
+                        <a href="#" class="btn btn-glass btn-sm mt-3 d-block">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 text-center h-100">
+                        <i class="fas fa-camera fa-2x mb-3" style="color: #10b981;"></i>
+                        <h5>Photography</h5>
+                        <p class="text-muted small">Portrait, Landscape, Editing</p>
+                        <span class="badge bg-info">Beginner</span>
+                        <a href="#" class="btn btn-glass btn-sm mt-3 d-block">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 text-center h-100">
+                        <i class="fas fa-language fa-2x mb-3" style="color: #ec4899;"></i>
+                        <h5>Language Learning</h5>
+                        <p class="text-muted small">Spanish, French, Japanese</p>
+                        <span class="badge bg-purple">Intermediate</span>
+                        <a href="#" class="btn btn-glass btn-sm mt-3 d-block">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Find Learning Partners Section -->
+    <section class="py-5 reveal" id="partners">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Find Learning Partners</h2>
+            <div class="row g-4">
+                <!-- Partner Card 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="glass-card p-4 text-center">
+                        <img src="https://i.pravatar.cc/80?img=1" class="rounded-circle mb-3" alt="User">
+                        <h5>Alex Johnson</h5>
+                        <p class="text-muted small mb-1"><i class="fas fa-chalkboard-teacher me-1"></i> Offers: UI Design</p>
+                        <p class="text-muted small mb-2"><i class="fas fa-book-open me-1"></i> Wants: Python</p>
+                        <span class="badge bg-success mb-3">92% Match</span>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-glass btn-sm">Connect</button>
+                            <button class="btn btn-outline-light btn-sm">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Partner Card 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="glass-card p-4 text-center">
+                        <img src="https://i.pravatar.cc/80?img=5" class="rounded-circle mb-3" alt="User">
+                        <h5>Sarah Chen</h5>
+                        <p class="text-muted small mb-1"><i class="fas fa-chalkboard-teacher me-1"></i> Offers: Photography</p>
+                        <p class="text-muted small mb-2"><i class="fas fa-book-open me-1"></i> Wants: Digital Marketing</p>
+                        <span class="badge bg-success mb-3">87% Match</span>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-glass btn-sm">Connect</button>
+                            <button class="btn btn-outline-light btn-sm">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Partner Card 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="glass-card p-4 text-center">
+                        <img src="https://i.pravatar.cc/80?img=3" class="rounded-circle mb-3" alt="User">
+                        <h5>Mike Rivera</h5>
+                        <p class="text-muted small mb-1"><i class="fas fa-chalkboard-teacher me-1"></i> Offers: Guitar</p>
+                        <p class="text-muted small mb-2"><i class="fas fa-book-open me-1"></i> Wants: Spanish</p>
+                        <span class="badge bg-success mb-3">79% Match</span>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-glass btn-sm">Connect</button>
+                            <button class="btn btn-outline-light btn-sm">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Partner Card 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="glass-card p-4 text-center">
+                        <img src="https://i.pravatar.cc/80?img=8" class="rounded-circle mb-3" alt="User">
+                        <h5>Emily Davis</h5>
+                        <p class="text-muted small mb-1"><i class="fas fa-chalkboard-teacher me-1"></i> Offers: Yoga</p>
+                        <p class="text-muted small mb-2"><i class="fas fa-book-open me-1"></i> Wants: Web Dev</p>
+                        <span class="badge bg-success mb-3">95% Match</span>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-glass btn-sm">Connect</button>
+                            <button class="btn btn-outline-light btn-sm">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skill Exchange Process -->
+    <section class="py-5 reveal">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">How It Works</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center">
+                        <i class="fas fa-user-plus fa-2x mb-3" style="color:#8b5cf6;"></i>
+                        <h5>1. Create Profile</h5>
+                        <p class="text-muted">Tell us your skills and what you want to learn.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center">
+                        <i class="fas fa-plus-circle fa-2x mb-3" style="color:#ec4899;"></i>
+                        <h5>2. Add Skills</h5>
+                        <p class="text-muted">List what you offer and your learning goals.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center">
+                        <i class="fas fa-handshake fa-2x mb-3" style="color:#06b6d4;"></i>
+                        <h5>3. Find Matches</h5>
+                        <p class="text-muted">Connect with partners who match your interests.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card p-4 text-center">
+                        <i class="fas fa-chalkboard-teacher fa-2x mb-3" style="color:#f59e0b;"></i>
+                        <h5>4. Start Learning</h5>
+                        <p class="text-muted">Schedule sessions and exchange knowledge.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card p-4 text-center">
+                        <i class="fas fa-star fa-2x mb-3" style="color:#10b981;"></i>
+                        <h5>5. Give Feedback</h5>
+                        <p class="text-muted">Rate your experience and help the community grow.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-5 reveal" id="stats">
+        <div class="container text-center">
+            <h2 class="mb-5 fw-bold">Our Growing Community</h2>
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="glass-card p-4">
+                        <i class="fas fa-users fa-2x mb-2" style="color:#8b5cf6;"></i>
+                        <h3 class="counter" data-target="12500">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="glass-card p-4">
+                        <i class="fas fa-graduation-cap fa-2x mb-2" style="color:#ec4899;"></i>
+                        <h3 class="counter" data-target="8700">0</h3>
+                        <p>Active Learners</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="glass-card p-4">
+                        <i class="fas fa-sync-alt fa-2x mb-2" style="color:#06b6d4;"></i>
+                        <h3 class="counter" data-target="3200">0</h3>
+                        <p>Swaps Completed</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="glass-card p-4">
+                        <i class="fas fa-book-open fa-2x mb-2" style="color:#f59e0b;"></i>
+                        <h3 class="counter" data-target="540">0</h3>
+                        <p>Available Skills</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5 reveal">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">What Our Users Say</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://i.pravatar.cc/60?img=11" class="rounded-circle me-3" alt="User">
+                            <div>
+                                <h5 class="mb-0">Rahul M.</h5>
+                                <small class="text-muted">Web Developer</small>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                        </div>
+                        <p class="text-muted">"I learned UI design from Sarah, and in return I taught her React. The platform made it super easy!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://i.pravatar.cc/60?img=17" class="rounded-circle me-3" alt="User">
+                            <div>
+                                <h5 class="mb-0">Priya K.</h5>
+                                <small class="text-muted">Marketing Specialist</small>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star-half-alt" style="color:#f59e0b;"></i>
+                        </div>
+                        <p class="text-muted">"Swapping digital marketing for guitar lessons was the best decision ever. Highly recommend!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://i.pravatar.cc/60?img=20" class="rounded-circle me-3" alt="User">
+                            <div>
+                                <h5 class="mb-0">James L.</h5>
+                                <small class="text-muted">Photographer</small>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                            <i class="fas fa-star" style="color:#f59e0b;"></i>
+                        </div>
+                        <p class="text-muted">"Great community! I found a language partner and we've been practicing French for 3 months now."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5 reveal">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="glass-card p-4">
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control bg-transparent text-white" placeholder="Name">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control bg-transparent text-white" placeholder="Email">
+                                </div>
+                                <div class="col-12">
+                                    <input type="text" class="form-control bg-transparent text-white" placeholder="Subject">
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control bg-transparent text-white" rows="5" placeholder="Message"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-gradient w-100">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-5" style="background: rgba(0,0,0,0.2);">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="fw-bold">SkillSwap</h5>
+                    <p class="text-muted">Exchange skills, grow together. Join our community of learners and teachers.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none text-muted">Home</a></li>
+                        <li><a href="browse-skills.html" class="text-decoration-none text-muted">Browse Skills</a></li>
+                        <li><a href="chat.html" class="text-decoration-none text-muted">Chat</a></li>
+                        <li><a href="profile.html" class="text-decoration-none text-muted">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+                    <div class="d-flex gap-3 fs-5">
+                        <a href="#"><i class="fab fa-twitter text-muted"></i></a>
+                        <a href="#"><i class="fab fa-linkedin text-muted"></i></a>
+                        <a href="#"><i class="fab fa-github text-muted"></i></a>
+                        <a href="#"><i class="fab fa-instagram text-muted"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <p class="text-center text-muted mb-0">&copy; 2025 SkillSwap. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

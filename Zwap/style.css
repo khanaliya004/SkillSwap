@@ -1,0 +1,394 @@
+/* ============================================
+   SKILLSWAP - COMPLETE STYLESHEET
+   Glassmorphism • Dark/Light Mode • Responsive
+   ============================================ */
+
+/* ============ CSS Variables ============ */
+:root {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #12122a;
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --glass-bg-hover: rgba(255, 255, 255, 0.08);
+    --text-primary: #e8e8f0;
+    --text-secondary: #b0b0c8;
+    --text-muted: #8888a8;
+    --accent-purple: #8b5cf6;
+    --accent-blue: #6366f1;
+    --accent-pink: #ec4899;
+    --accent-cyan: #06b6d4;
+    --gradient-1: linear-gradient(135deg, #8b5cf6, #6366f1, #ec4899);
+    --gradient-2: linear-gradient(135deg, #6366f1, #06b6d4);
+    --gradient-bg: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 30%, #0a1628 60%, #0a0a1a 100%);
+    --card-radius: 18px;
+    --btn-radius: 50px;
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Light Mode Variables */
+.light-mode {
+    --bg-primary: #f5f5fa;
+    --bg-secondary: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --glass-bg-hover: rgba(255, 255, 255, 0.9);
+    --text-primary: #1a1a2e;
+    --text-secondary: #4a4a6a;
+    --text-muted: #7777a0;
+    --gradient-bg: linear-gradient(135deg, #f5f5fa 0%, #f0e6ff 30%, #e6f0ff 60%, #f5f5fa 100%);
+}
+
+/* ============ Global Reset ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--gradient-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.5s ease, color 0.5s ease;
+    position: relative;
+}
+
+/* ============ Animated Background Orbs ============ */
+.bg-orbs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.25;
+    animation: floatOrb 15s infinite ease-in-out;
+}
+.bg-orb:nth-child(1) { width: 500px; height: 500px; background: #8b5cf6; top: -10%; left: -5%; }
+.bg-orb:nth-child(2) { width: 400px; height: 400px; background: #ec4899; top: 40%; right: -8%; animation-delay: -5s; }
+.bg-orb:nth-child(3) { width: 450px; height: 450px; background: #6366f1; bottom: -10%; left: 30%; animation-delay: -10s; }
+.bg-orb:nth-child(4) { width: 350px; height: 350px; background: #06b6d4; top: 60%; left: -5%; animation-delay: -3s; }
+.bg-orb:nth-child(5) { width: 300px; height: 300px; background: #f59e0b; bottom: 20%; right: 30%; animation-delay: -8s; }
+
+@keyframes floatOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25%      { transform: translate(60px, -80px) scale(1.15); }
+    50%      { transform: translate(-30px, -40px) scale(0.9); }
+    75%      { transform: translate(-50px, 50px) scale(1.1); }
+}
+
+/* ============ Glass Card ============ */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--card-radius);
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition);
+}
+.glass-card:hover {
+    background: var(--glass-bg-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ============ Navigation ============ */
+.navbar-custom {
+    background: rgba(10, 10, 26, 0.7);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 12px 0;
+    transition: var(--transition);
+    z-index: 1050;
+    position: sticky;
+    top: 0;
+}
+.light-mode .navbar-custom {
+    background: rgba(255, 255, 255, 0.7);
+}
+.navbar-custom.scrolled {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    padding: 8px 0;
+}
+.navbar-brand-custom {
+    font-weight: 800;
+    font-size: 1.6rem;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.nav-link-custom {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: 25px;
+    transition: var(--transition);
+}
+.nav-link-custom:hover,
+.nav-link-custom.active {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.1);
+}
+.light-mode .nav-link-custom:hover,
+.light-mode .nav-link-custom.active {
+    color: #000 !important;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* ============ Buttons ============ */
+.btn-glass {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: var(--btn-radius);
+    padding: 10px 24px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+.btn-glass:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transform: translateY(-2px);
+}
+.btn-gradient {
+    background: var(--gradient-1);
+    border: none;
+    color: #fff;
+    border-radius: var(--btn-radius);
+    padding: 12px 28px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.btn-gradient:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+}
+
+/* ============ Scroll Reveal ============ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============ Back to Top ============ */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--gradient-1);
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+#backToTop:hover {
+    transform: scale(1.1);
+}
+
+/* ============ Chat Specific Styles ============ */
+.chat-sidebar {
+    height: calc(100vh - 160px);
+    overflow-y: auto;
+    border-radius: var(--card-radius);
+}
+.chat-window {
+    height: calc(100vh - 160px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Message Bubbles */
+.message-bubble {
+    max-width: 75%;
+    padding: 12px 18px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease;
+}
+.message-sent {
+    background: var(--gradient-2);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+.message-received {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--glass-border);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typing Indicator */
+#typingIndicator {
+    font-style: italic;
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    0% { opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { opacity: 0.3; }
+}
+
+/* Voice Recorder UI */
+#voiceRecorderUI {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 8px 12px;
+}
+.wave-bar {
+    display: inline-block;
+    transition: height 0.2s ease;
+    background: var(--accent-purple);
+}
+.voice-waveform-sm {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    border-radius: 5px;
+    position: relative;
+}
+
+/* Active Contact */
+.active-contact {
+    background: rgba(255,255,255,0.1) !important;
+    border-radius: 12px;
+}
+
+/* Image Bubble */
+.message-bubble img {
+    max-width: 200px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.message-bubble img:hover {
+    transform: scale(1.02);
+}
+
+/* Call Modal adjustments (optional) */
+#callingModal .modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+#callingModal .btn-danger {
+    background: #ef4444;
+    border: none;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 992px) {
+    .chat-sidebar {
+        height: auto;
+        max-height: 200px;
+    }
+    .chat-window {
+        height: auto;
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-custom {
+        padding: 8px 0;
+    }
+    .navbar-brand-custom {
+        font-size: 1.3rem;
+    }
+    .glass-card:hover {
+        transform: none;
+    }
+    .btn-gradient,
+    .btn-glass {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    #backToTop {
+        width: 40px;
+        height: 40px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* ============ Utility ============ */
+.text-gradient {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.bg-purple { background-color: #8b5cf6; }
+.bg-info    { background-color: #06b6d4; }
+.bg-danger  { background-color: #ec4899; }
+.bg-success { background-color: #10b981; }
+
+.emoji-picker {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    z-index: 100;
+    box-shadow: var(--glass-shadow);
+    max-width: 280px;
+}
+.emoji-picker span {
+    font-size: 1.5rem;
+    cursor: pointer;
+    text-align: center;
+    padding: 4px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+.emoji-picker span:hover {
+    background: rgba(255,255,255,0.2);
+}
+
